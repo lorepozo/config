@@ -29,7 +29,7 @@ ubuntu-py:
 	python -m venv ~/.py
 
 ubuntu-clis:
-	sudo apt install zsh mosh gnupg pass jq bat ripgrep
+	sudo apt install hx zsh mosh gnupg pass jq bat ripgrep
 	~/.cargo/bin/cargo install --locked zellij eza sd fd-find git-delta
 	~/.cargo/bin/cargo install --locked --bin jj jj-cli
 
@@ -53,7 +53,7 @@ arch-py:
 	python -m venv ~/.py
 
 arch-clis: trizen
-	sudo pacman -S git zsh mosh zellij gnupg pass jq eza sd bat fd ripgrep git-delta
+	sudo pacman -S git helix zsh mosh zellij gnupg pass jq eza sd bat fd ripgrep git-delta
 	~/.cargo/bin/cargo install --locked --bin jj jj-cli
 
 trizen:
@@ -78,7 +78,7 @@ pi-lang: rust
 
 pi-clis:
 	mkdir -p ~/bin
-	sudo apt install zsh mosh jq bat ripgrep
+	sudo apt install hx zsh mosh jq bat ripgrep
 	curl -LSs https://github.com/zellij-org/zellij/releases/download/v0.43.1/zellij-aarch64-unknown-linux-musl.tar.gz | tar xz && mv zellij ~/bin/zellij
 	curl -LSs https://github.com/eza-community/eza/releases/download/v0.23.4/eza_aarch64-unknown-linux-gnu.tar.gz | tar xz && mv eza ~/bin/eza
 	curl -LSs https://github.com/chmln/sd/releases/download/v1.0.0/sd-v1.0.0-aarch64-unknown-linux-musl.tar.gz | tar xz && mv sd-v1.0.0-aarch64-unknown-linux-musl/sd ~/bin/sd && rm -rf sd-v1.0.0-aarch64-unknown-linux-musl
