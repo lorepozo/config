@@ -1,0 +1,64 @@
+autoload add-zsh-hook
+autoload -Uz vcs_info
+autoload -Uz compinit
+autoload -Uz add-zle-hook-widget
+
+bindkey -e
+compinit
+
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:*' formats '%S%f %r[%B%F{6}%b%f%%b]'
+prompt_opts=(cr percent)
+# other cool ones: ∇△ ∴ ◯ >
+PROMPT='%B%F{red}%(?..[%?] )%f%b◯ '
+function myVcsPrompt () {
+  vcs_info
+  RPROMPT="%F{green}${vcs_info_msg_0_:-%~}%f"
+}
+add-zsh-hook precmd myVcsPrompt
+
+setopt histignorealldups sharehistory
+HISTSIZE=1000
+SAVEHIST=1000
+HISTFILE=~/.zsh_history
+
+_ghost_autosuggest() {
+  if [[ -z $BUFFER || $CURSOR -ne ${#BUFFER} ]]; then
+    POSTDISPLAY=""
+    region_highlight=()
+    return
+  fi
+  local match="${history[(r)${(b)BUFFER}*]}"
+  if [[ -n $match && $match != $BUFFER ]]; then
+    POSTDISPLAY="${match#$BUFFER}"
+    # Highlight only the ghost text in dim gray (fg=8)
+    region_highlight=("${#BUFFER} $((${#BUFFER} + ${#POSTDISPLAY})) fg=240")
+  else
+    POSTDISPLAY=""
+    region_highlight=()
+  fi
+}
+_ghost_accept_or_end() {
+  if [[ -n $POSTDISPLAY && $CURSOR -eq ${#BUFFER} ]]; then
+    BUFFER+="$POSTDISPLAY"
+    POSTDISPLAY=""
+    region_highlight=()
+    CURSOR=${#BUFFER}
+  else
+    zle .end-of-line
+  fi
+}
+_ghost_clear() {
+  POSTDISPLAY=""
+  region_highlight=()
+}
+zle -N _ghost_autosuggest
+zle -N _ghost_clear
+zle -N end-of-line _ghost_accept_or_end
+add-zle-hook-widget line-pre-redraw _ghost_autosuggest
+add-zle-hook-widget line-finish _ghost_clear
+
+source ~/.zsh/aliases.zsh
+source ~/.zsh/environment.zsh
+source ~/.zsh/ssh-agent-preserve.zsh
+

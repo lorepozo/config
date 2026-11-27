@@ -135,7 +135,7 @@ files: sh bins vim
 	curl -LSso ~/.config/zellij/zjstatus.wasm https://github.com/dj95/zjstatus/releases/download/v0.22.0/zjstatus.wasm
 
 sh:
-	git clone --recursive https://github.com/lorepozo/zsh ~/.zsh && ln -sf ~/.zsh/zshrc ~/.zshrc
+	cp -r zsh ~/.zsh && ln -sf ~/.zsh/zshrc ~/.zshrc
 	echo "source ~/.zsh/aliases.zsh" >>~/.bashrc
 	echo "source ~/.zsh/environment.zsh" >>~/.bashrc
 
